@@ -25,7 +25,7 @@ COPY contracts ./contracts
 RUN test -n "$NDS_SOURCE_COMMIT" \
     && cargo build --locked --release --bin nddev-device-sync-cache --jobs 4
 
-FROM debian:trixie-slim@sha256:a29215f6a35e51e22adffa17f89e9d2ef06214e64a2bad10d765c46aea49f11f
+FROM debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /build/target/release/nddev-device-sync-cache /usr/local/bin/nddev-device-sync-cache
