@@ -20,16 +20,16 @@
     },
     {
       "repository": "EmbarkStudios/cargo-deny",
-      "tag": "0.22.1",
-      "asset": 787898547,
-      "size": 5054832,
-      "sha256": "13f7e825e9cb811c2f8de63f29b0f45851dfb53004029f0f2501af524728364d",
+      "tag": "0.22.2",
+      "asset": 801043672,
+      "size": 5045939,
+      "sha256": "9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf",
       "file": "cargo-deny.tgz",
       "members": [
         {
-          "path": "cargo-deny-0.22.1-x86_64-unknown-linux-musl/cargo-deny",
+          "path": "cargo-deny-0.22.2-x86_64-unknown-linux-musl/cargo-deny",
           "size": 9049584,
-          "sha256": "322e3f2f93a7e5087933246fab48ed287cc4539a43f4087f11843c722b1bd4df",
+          "sha256": "da62dad53fba572b3757248afee158e1d9e235f87d4e4956bf6d197ee9d6abc2",
           "file": "cargo-deny",
           "executable": true
         }
