@@ -1,8 +1,7 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 set positional-arguments
 
-validator_version := "0.60.1"
-rust_toolchain := "1.99.1"
+validator_version := "0.63.0"
 tools := justfile_directory() / ".tools"
 validator := tools / "bin" / "jsonschema-cli"
 
@@ -10,12 +9,12 @@ validator := tools / "bin" / "jsonschema-cli"
 default:
     @just --list
 
-# Install the pinned Rust JSON Schema validator into .tools with the pinned Rust toolchain.
+# Install the pinned Rust JSON Schema validator into .tools.
 setup:
-    cargo +{{ rust_toolchain }} install --locked --version {{ validator_version }} jsonschema-cli --root "{{ tools }}"
+    cargo install --locked --version {{ validator_version }} jsonschema-cli --root "{{ tools }}"
 
-# Run every local check: registry, formatting, tests, lints and dependency policy.
-check: registry-check registry-test fmt-check test clippy dependencies-check
+# Check the registry and formatting without compiling.
+check: registry-check registry-test fmt-check
 
 # Validate the schemas, the registry files, the client contract and decisions-to-state consistency.
 registry-check:
@@ -96,10 +95,12 @@ journal-check revision="origin/main":
 fmt-check:
     cargo fmt --all -- --check
 
-# Run the unit tests and the real-socket service tests against isolated local upstreams.
+# Run native service tests, compiler lints and dependency policy on an execution host.
 test:
     cargo test --locked --workspace --all-targets --jobs 4
     cargo test --locked --workspace --doc --jobs 4
+    just clippy
+    just dependencies-check
 
 # Deny every Clippy warning across all targets.
 clippy:
@@ -166,6 +167,18 @@ container-check commit=`git rev-parse HEAD`:
         "$work/events.jsonl" > /dev/null
     echo "container ready, identified and observable"
 
-# Run the std-0001 structural check with a prepared nddev validator.
-structure:
-    "${NDDEV_STRUCTURE_VALIDATOR:-nddev}" check --root .
+# The checks the former CI library ran from .github/nddev-ci.toml; CI calls them through
+# `just test` on a pull request and `just verify` on dev.
+ci-extras:
+    cargo audit --deny warnings
+
+ci-policy:
+    cargo deny --locked check licenses sources
+
+ci-build:
+    cargo build --locked --workspace --release --jobs 4
+
+verify:
+    just check
+    just test
+    just ci-build

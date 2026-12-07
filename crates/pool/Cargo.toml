@@ -15,7 +15,7 @@ name = "nds-forward-pool"
 path = "src/main.rs"
 
 [dependencies]
-nddev-device-sync-telemetry = { git = "https://github.com/NDDev-Technocracy-OpenNetwork-NDS/nddev-device-sync-observability.git", rev = "586597486d67a48e190d1970653927d83beb687f" }
+nddev-device-sync-telemetry.workspace = true
 tokio = { version = "1.54.1", features = ["io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
 tracing = "0.1"
 
