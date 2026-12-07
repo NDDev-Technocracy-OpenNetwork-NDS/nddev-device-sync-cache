@@ -1,6 +1,4 @@
-# Bootstrap image has the complete architecture index. The repository toolchain
-# selects the current compiler independently of Docker tag publication timing.
-FROM rust:1.99.0-trixie@sha256:81015672d6939b0265f09adf96d5de125482bb1330106076956b0518e74edc90 AS build
+FROM rust:1.100.0-trixie@sha256:223cc32ddca8f3ee90c436dbc94b6b5f052ea7f9653c5201e9612f08ad7d21b8 AS build
 WORKDIR /build
 ARG TARGETARCH
 # Native private builders may select an admitted loopback cache using host networking.
@@ -27,7 +25,7 @@ COPY contracts ./contracts
 RUN test -n "$NDS_SOURCE_COMMIT" \
     && cargo build --locked --release --bin nddev-device-sync-cache --jobs 4
 
-FROM debian:trixie-slim@sha256:a29215f6a35e51e22adffa17f89e9d2ef06214e64a2bad10d765c46aea49f11f
+FROM debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /build/target/release/nddev-device-sync-cache /usr/local/bin/nddev-device-sync-cache
